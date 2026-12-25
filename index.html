@@ -21,7 +21,8 @@
 .bento{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto 1fr;grid-auto-rows:minmax(116px,auto);gap:16px;padding-top:6px}
 .tl{background:#fff;border-radius:22px;padding:24px;min-width:0;position:relative}
 .ph{grid-column:span 7;grid-row:span 2;padding:0;overflow:hidden;background:#a21d21;color:#fff;min-height:452px}
-.ph div{position:relative;z-index:1;padding:26px 38px}.ph h1{font-family:"Nothing You Could Do",cursive;font-size:clamp(44px,4.5vw,66px);line-height:1.08;font-weight:400;letter-spacing:0;-webkit-text-stroke:.7px currentColor}.ph h1 span{color:#ffc9ae}.ph p{font-family:"Nothing You Could Do",cursive;font-weight:400;font-size:clamp(18px,1.3vw,22px);line-height:1.3;margin-top:5px;word-spacing:-.12em;-webkit-text-stroke:.35px currentColor;color:#fbe6e4}
+.ph>div:first-child{position:relative;z-index:1;padding:26px 38px}.ph h1{font-family:"Nothing You Could Do",cursive;font-size:clamp(44px,4.5vw,66px);line-height:1.08;font-weight:400;letter-spacing:0;-webkit-text-stroke:.7px currentColor}.ph h1 span{color:#ffc9ae}.ph p{font-family:"Nothing You Could Do",cursive;font-weight:400;font-size:clamp(18px,1.3vw,22px);line-height:1.3;margin-top:5px;word-spacing:-.12em;-webkit-text-stroke:.35px currentColor;color:#fbe6e4}
+.hx{position:absolute;right:20px;top:16px;z-index:2;display:grid;grid-auto-flow:column}.ph .hx button{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;background:none;color:#fff;cursor:pointer}.hx button::before{content:"";width:9px;height:9px;border-radius:9px;background:#fff;opacity:.5;transition:width .25s,height .25s,opacity .25s}.hx button[aria-current=true]::before{width:22px;opacity:1}.hx .pp::before{display:none}.hx svg{width:15px;height:15px;fill:currentColor}
 .silo2{position:absolute;inset:0;width:100%;height:100%}
 .ph h1 b{font-weight:400;display:inline-block}.ph h1 span{display:inline-block}
 @media (prefers-reduced-motion:no-preference){
@@ -51,8 +52,8 @@
 .cl{grid-column:1/-1}.cl .hd{margin-bottom:16px}.tl h2{font-size:22px}.cals{border:0;display:flex;flex-wrap:wrap;gap:12px}.cals a{flex:1 1 0;border:0;background:#f3f3f6;border-radius:14px;padding:14px 16px;line-height:1.45;transition:background .18s}.cals a:hover{background:var(--red-tint)}.cals svg{flex:none}
 .rd{grid-column:1/-1;padding:0}.rd .hd{padding:28px 30px 0;margin-bottom:20px}
 .cm{grid-column:1/-1;padding:30px}.cm .co{border:0;padding:0}
-@media (max-width:1240px){.nav{align-self:auto;align-items:stretch;border-radius:0 0 18px 18px;padding:8px var(--gut) 18px}.ph{grid-column:span 12;grid-row:auto;min-height:0}.ph div{position:absolute;inset:0 auto auto 0}.silo2{position:static;display:block;width:66%;height:auto;margin-left:auto}.bento{grid-template-rows:none}.hi{grid-column:span 5}.act{grid-column:span 7}.act ol{width:calc(100% - 138px)}.act-cal{width:134px}.cals a{flex-basis:30%}}
-@media (max-width:780px){.bento{gap:12px;grid-auto-rows:auto}.tl{border-radius:18px;padding:18px}.ph{padding:0}.ph div{position:relative;padding:24px 22px 0}.silo2{width:100%;margin-top:-12px}.hi,.act{grid-column:span 12}.act{padding:18px 18px 16px}.act h2{font-size:20px}.act ol{width:calc(100% - 78px);margin-top:10px}.act li{grid-template-columns:58px 12px 1fr;gap:9px}.act li:not(:only-child) i::after{left:72px}.act-cal{width:88px;right:8px}.s4{grid-column:span 12}.cals{gap:8px}.cals a{flex-basis:100%;padding:12px 14px}.cm{padding:20px 18px}.rd{padding:0}.rd .hd{padding:20px 18px 0}}
+@media (max-width:1240px){.nav{align-self:auto;align-items:stretch;border-radius:0 0 18px 18px;padding:8px var(--gut) 18px}.ph{grid-column:span 12;grid-row:auto;min-height:0}.ph>div:first-child{position:absolute;inset:0 auto auto 0}.silo2{position:static;display:block;width:66%;height:auto;margin-left:auto}.bento{grid-template-rows:none}.hi{grid-column:span 5}.act{grid-column:span 7}.act ol{width:calc(100% - 138px)}.act-cal{width:134px}.cals a{flex-basis:30%}}
+@media (max-width:780px){.bento{gap:12px;grid-auto-rows:auto}.tl{border-radius:18px;padding:18px}.ph{padding:0}.ph>div:first-child{position:relative;padding:24px 22px 0}.hx{right:12px;top:20px;grid-auto-flow:row}.hx button[aria-current=true]::before{width:9px;height:22px}.silo2{width:100%;margin-top:-12px}.hi,.act{grid-column:span 12}.act{padding:18px 18px 16px}.act h2{font-size:20px}.act ol{width:calc(100% - 78px);margin-top:10px}.act li{grid-template-columns:58px 12px 1fr;gap:9px}.act li:not(:only-child) i::after{left:72px}.act-cal{width:88px;right:8px}.s4{grid-column:span 12}.cals{gap:8px}.cals a{flex-basis:100%;padding:12px 14px}.cm{padding:20px 18px}.rd{padding:0}.rd .hd{padding:20px 18px 0}}
 </style>
 </head>
 <body>
@@ -83,13 +84,28 @@
 
 <main id="main" class="wrap"><div class="bento">
 <section class="tl ph"><div><h1><b>We share...</b><br><span>We care</span></h1><p>Together, for a better tomorrow</p></div><svg class="silo2" viewBox="0 0 776 478" preserveAspectRatio="xMaxYMax meet" role="img" aria-label="ภาพพนักงาน INTEQC กับสุนัขและโรงงานยามเย็น ในกรอบทรงไซโล"><defs><clipPath id="sc2"><path d="M30,478 V314 a46,46 0 0 1 92,0 V478 Z"/><path d="M134,478 V268 a46,46 0 0 1 92,0 V478 Z"/><path d="M238,478 V296 a46,46 0 0 1 92,0 V478 Z"/><path d="M342,478 V196 a46,46 0 0 1 92,0 V478 Z"/><path d="M446,478 V130 a46,46 0 0 1 92,0 V478 Z"/><path d="M550,478 V96 a46,46 0 0 1 92,0 V478 Z"/><path d="M654,478 V164 a46,46 0 0 1 92,0 V478 Z"/></clipPath></defs><g clip-path="url(#sc2)"><image href="img/hero.jpg" x="22" y="44" width="782" height="440" preserveAspectRatio="xMidYMid slice"/></g></svg><script>
-/* ไซโลโผล่ขึ้นทีละแท่งตอนเปิดหน้า (ข้ามถ้าเครื่องตั้งลดการเคลื่อนไหวไว้) */
+/* ภาพหน้าแรก: เพิ่มหรือเปลี่ยนภาพที่นี่ [ไฟล์, คำบรรยาย] ภาพใหม่โผล่ขึ้นทีละแท่งไซโล */
+var HERO=[['img/hero.jpg','พนักงาน INTEQC กับสุนัขและโรงงานยามเย็น'],['img/hero2.jpg','โรงงาน INTEQC GLOBAL และไซโลจากมุมสูง'],['img/hero3.jpg','อาคารผลิตและไซโล INTEQC GLOBAL']];
 (function(){
-  if(!window.requestAnimationFrame||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  var p=[].slice.call(document.querySelectorAll('#sc2 path')),im=new Image(),on=false,D=1300,G=130;
-  function put(t){var more=false;p.forEach(function(x,i){var k=Math.min(1,Math.max(0,(t-i*G)/D)),y=(1-k)*(1-k)*(1-k)*(1-k)*440;if(k<1)more=true;x.setAttribute('transform','translate(0 '+y.toFixed(1)+')')});return more}
-  function go(){if(on)return;on=true;var s;requestAnimationFrame(function f(n){s=s||n;if(put(n-s))requestAnimationFrame(f)})}
-  put(0);im.onload=im.onerror=go;im.src=document.querySelector('.silo2 image').getAttribute('href');setTimeout(go,1500);
+  var S=document.querySelector('.silo2'),NS='http://www.w3.org/2000/svg',c1=document.getElementById('sc2'),c2=c1.cloneNode(true),g1=S.querySelector('g'),g2=g1.cloneNode(true),A=g1.querySelector('image'),B=g2.querySelector('image');
+  var still=!window.requestAnimationFrame||matchMedia('(prefers-reduced-motion:reduce)').matches,D=1300,G=130,EVERY=7000,cur=0,busy=false,stop=still,hold=false,last=Date.now(),ready=[true];
+  c2.id='sc3';c1.parentNode.appendChild(c2);g2.setAttribute('clip-path','url(#sc3)');g2.style.display='none';S.appendChild(g2);
+  function put(c,t){var more=false;[].forEach.call(c.children,function(x,i){var k=Math.min(1,Math.max(0,(t-i*G)/D)),y=(1-k)*(1-k)*(1-k)*(1-k)*440;if(k<1)more=true;x.setAttribute('transform','translate(0 '+y.toFixed(1)+')')});return more}
+  function rise(c,done){var s;requestAnimationFrame(function f(n){s=s||n;if(put(c,n-s))requestAnimationFrame(f);else if(done)done()})}
+  function load(i,ok){if(ready[i])return ok();var m=new Image();m.onload=function(){ready[i]=true;ok()};m.onerror=function(){busy=false;last=Date.now()};m.src=HERO[i][0]}
+  var H=document.createElement('div'),dots=[],pp;H.className='hx';H.setAttribute('role','group');H.setAttribute('aria-label','เลือกภาพหน้าแรก');
+  function btn(l,f){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',l);b.onclick=f;H.appendChild(b);return b}
+  HERO.forEach(function(h,i){dots.push(btn('ภาพที่ '+(i+1)+' '+h[1],function(){show(i)}))});
+  pp=btn('',function(){stop=!stop;last=Date.now();mark()});pp.className='pp';S.parentNode.appendChild(H);
+  function mark(){dots.forEach(function(d,i){d.setAttribute('aria-current',i===cur)});S.setAttribute('aria-label','ภาพ'+HERO[cur][1]+' ในกรอบทรงไซโล');pp.setAttribute('aria-label',stop?'เล่นภาพสลับอัตโนมัติ':'หยุดภาพสลับอัตโนมัติ');pp.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="'+(stop?'M4 2l10 6-10 6z':'M3 2h3.500v12H3zM9.500 2H13v12H9.500z')+'"/></svg>'}
+  function show(i){if(busy||i===cur)return;busy=true;load(i,function(){
+    cur=i;mark();function end(){A.setAttribute('href',HERO[i][0]);setTimeout(function(){g2.style.display='none';busy=false;last=Date.now()},120)}
+    B.setAttribute('href',HERO[i][0]);if(still){A.setAttribute('href',HERO[i][0]);busy=false;return}
+    put(c2,0);g2.style.display='';rise(c2,end)})}
+  mark();
+  if(!still){busy=true;put(c1,0);var on=false,im=new Image(),go=function(){if(on)return;on=true;rise(c1,function(){busy=false;last=Date.now()})};im.onload=im.onerror=go;im.src=HERO[0][0];setTimeout(go,1500)}
+  H.addEventListener('focusin',function(){hold=true});H.addEventListener('focusout',function(){hold=false;last=Date.now()});
+  setInterval(function(){if(!stop&&!hold&&!busy&&!document.hidden&&Date.now()-last>=EVERY)show((cur+1)%HERO.length)},500);
 })();
 </script></section>
 <section class="tl hi"><p data-today></p><form class="search" action="search.html" role="search"><input name="q" type="search" placeholder="ค้นหาเอกสาร ข่าว หรือบทความ" aria-label="ค้นหาทั้งเว็บไซต์"><button type="submit" aria-label="ค้นหา"><svg class="i" aria-hidden="true"><use href="#search"/></svg></button></form></section>
@@ -103,7 +119,6 @@
   <div><h2>กลุ่มธุรกิจของเรา</h2><a class="go" href="about.html">ดูทุกบริษัท<svg class="i" aria-hidden="true"><use href="#right"/></svg></a></div>
   <a href="about.html#inteqc"><img src="img/logo2.png" alt="">INTEQC</a>
   <a href="about.html#labinter"><img src="img/logo-lab.png" alt="">LAB INTER</a>
-  <a href="about.html#prima"><img src="img/logo-prima.png" alt="">PRIMA</a>
   <a href="about.html#berg"><img src="img/logo-berg.png" alt="">Berg + Schmidt</a>
 </div></section>
 <section class="tl rd">
