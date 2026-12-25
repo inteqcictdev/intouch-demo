@@ -4,7 +4,7 @@
 body{min-height:100vh;display:flex;flex-direction:column}main{flex:1}
 .top{background:rgba(236,238,241,.96);border:0}
 .nav{align-items:center;align-self:center;background:#fff;border-radius:14px;padding:5px;gap:2px}
-.nav a{border:0;padding:8px 14px;border-radius:10px;font-size:15.5px}.nav a:hover{background:#f3f3f5}.nav a.on{background:var(--ink);color:#fff}
+.nav a{border:0;padding:8px 14px;border-radius:10px;font-size:15.5px}.nav a:hover{background:#f3f3f5}.nav a.on{background:var(--red-tint);color:var(--red)}
 .login{border-radius:12px;background:var(--red)}.login:hover{background:var(--red-deep)}
 
 /* หน้ารวมของแต่ละหมวด */

@@ -316,7 +316,7 @@ button.login{border:0;font-family:inherit;cursor:pointer}
 
 /* ==== ท้ายหน้าเว็บ ==== */
 .foot{margin-top:36px;background:none;color:#fff}
-.ft-sc{display:block;width:100%;height:clamp(104px,9vw,156px);margin-bottom:-2px}
+.ft-sc{display:block;width:100%;height:auto;aspect-ratio:1440/130;margin-bottom:-2px}.ft-m{display:none;aspect-ratio:auto;height:min(51vw,250px);overflow:visible}
 .ft-b{background:#820d20;box-shadow:0 -3px 0 #820d20}
 .ft-g{display:grid;grid-template-columns:1.15fr 1.5fr auto;gap:40px 64px;padding:26px 0 34px}
 .foot .ft-n b{display:block;margin:0;font:900 28px/1.2 "Nunito",var(--h);white-space:nowrap}.ft-n i{font:italic 700 1.04em/1 "Lora",serif;color:#ffc9ae}
@@ -329,5 +329,5 @@ button.login{border:0;font-family:inherit;cursor:pointer}
 .foot .ft-e small{margin:0;font-size:14px;color:#fbdcd6}.ft-e button{display:inline-flex;align-items:center;gap:8px;border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:12px;padding:8px 14px;font:400 14.5px/1.5 var(--h);cursor:pointer;transition:background .18s}.ft-e button:hover{background:rgba(255,255,255,.22)}.ft-e svg{width:18px;height:18px}
 .foot :focus-visible{outline-color:#ffc9ae}
 @media (max-width:1100px){.ft-g{grid-template-columns:1fr 1fr}.ft-g nav{grid-column:1/-1;grid-row:2}}
-@media (max-width:640px){.ft-sc{height:88px}.ft-g{grid-template-columns:1fr;gap:26px;padding:18px 0 26px}.ft-g nav{grid-column:auto}.ft-g nav div{grid-template-columns:1fr 1fr;gap:10px 20px}}
+@media (max-width:640px){.foot{overflow-x:clip}.ft-w{display:none}.ft-m{display:block}.ft-g{grid-template-columns:1fr;gap:26px;padding:18px 0 26px}.ft-g nav{grid-column:auto}.ft-g nav div{grid-template-columns:1fr 1fr;gap:10px 20px}}
 @media print{.ft-sc,.ft-e button{display:none}}
