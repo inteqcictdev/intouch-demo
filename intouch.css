@@ -123,11 +123,13 @@ section.s{padding:72px 0}
 .cals a:hover{color:var(--red);border-bottom-color:var(--red)}
 
 /* companies */
-.co{display:grid;grid-template-columns:minmax(220px,1fr) repeat(3,minmax(0,1fr));align-items:center;gap:24px;border-top:1px solid var(--line);padding-top:48px}
 .co h2{font-size:24px}
-.co>a{display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:500;font-size:15px;text-align:center}
-.co>a img{height:68px;max-width:150px;object-fit:contain;filter:brightness(1.07)}
-.co>a{background:#f3f3f6;border-radius:16px;padding:20px 16px 16px;transition:background .18s}.co>a:hover{background:#e9eaef}.co>a img.wd{max-width:200px;width:100%;padding:8px 0;filter:none}.co>a:hover{color:var(--red)}
+.coh{display:flex;align-items:center;gap:18px;margin-bottom:18px}.coh .go{margin-left:auto}
+.coa{display:flex;gap:8px}.coa[hidden]{display:none}.coa button{display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:var(--red);color:#fff;cursor:pointer;transition:background .18s,color .18s}.coa button:disabled{background:#f3f3f6;color:#b9b6be;cursor:default}.coa .flip{transform:scaleX(-1)}
+.cot{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;border-radius:16px}.cot::-webkit-scrollbar{display:none}
+.cot a{flex:0 0 calc((100% - 56px)/4.35);scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:8px;background:#f3f3f6;border-radius:16px;padding:20px 18px 16px;font-size:15px;text-align:center;transition:background .18s}
+.cot a:hover{background:#e9eaef;color:var(--red)}.cot a:focus-visible{outline:3px solid #e07a8d;outline-offset:-3px}
+.cot img{height:64px;width:100%;max-width:200px;padding:8px 0;object-fit:contain}.cot img.bg{padding:0;max-width:110px}
 
 
 @media (max-width:1240px){
@@ -161,7 +163,7 @@ section.s{padding:72px 0}
   .doc{height:auto;max-height:440px;padding:24px 18px 28px}.d3{padding-left:10px}.d4{padding-left:20px}
   .docs{grid-template-columns:1fr;gap:0}.docs a{display:grid;grid-template-columns:104px 1fr;gap:0 16px;align-content:center;padding:14px 0;border-top:1px solid var(--line)}
   .docs img{grid-row:1/3;padding:4px}.docs b{margin:0;align-self:end}
-  .co{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;align-items:stretch}.co>a{padding:14px 8px 12px;font-size:14px;gap:6px}.co>a img{height:52px}.co>a img{max-width:100%}.co>div{grid-column:1/-1}
+  .coh{flex-wrap:wrap;gap:4px 12px;margin-bottom:14px}.coh h2{width:100%}.coh .go{margin-left:0;margin-right:auto}.coa button{width:38px;height:38px}.cot{gap:10px}.cot a{flex-basis:calc((100% - 20px)/2.2);padding:14px 10px 12px;font-size:14px}.cot img{height:54px}
 }
 @media (max-width:480px){
   .lang{display:none}
@@ -256,7 +258,7 @@ select{font:inherit;color:inherit}
 h1,h2,h3,.brand span,.nav a,.login,.btn,.ghost,.search button,.seg button,.go,.svc b,.sv b,.room b,.toc button,.docs b,.doc .h,.topics header b,.rich h2,.rich h3,.rich h4,.rich h5,.msg b,.foot b,.month p,.swap{font-family:var(--h)}
 h1,h2,h3,.brand span,.login,.btn,.ghost,.go,.svc b,.sv b,.room b,.docs b,.nav a.on,.seg button[aria-pressed=true],.toc button,.toc button[aria-selected=true]{font-weight:500}
 .nav a,.seg button{font-weight:400}
-.cals a,.sel,.co>a,.quick a,.dock .quick a,.qk .quick a{font-weight:400}
+.cals a,.sel,.cot a,.quick a,.dock .quick a,.qk .quick a{font-weight:400}
 /* อ่านเต็มจอ: ขยายเต็มหน้าต่างเสมอ แม้เบราว์เซอร์ไม่ยอมให้เข้า fullscreen จริง */
 .cx{display:none}
 html.lock{overflow:hidden}

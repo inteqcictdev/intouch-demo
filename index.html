@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Lora:ital,wght@1,700&family=Nunito:wght@900&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="intouch.css?v=dff752d9">
+<link rel="stylesheet" href="intouch.css?v=094d6890">
 <style>
 .search button{display:grid;place-items:center;padding:0;width:48px}
 .sv em{font-style:normal;display:grid;place-items:center;flex:none}
@@ -116,11 +116,27 @@ var HERO=[['img/hero.jpg','พนักงาน INTEQC กับสุนัข
         <a href="#" onclick="return false" data-demo="ลิงก์นี้ยังไม่เปิดในเว็บตัวอย่าง">ปฏิทินการจองห้องประชุม<svg class="i" aria-hidden="true"><use href="#right"/></svg></a>
       </div></section>
 <section class="tl cm"><div class="co">
-  <div><h2>กลุ่มธุรกิจของเรา</h2><a class="go" href="about.html">ดูทุกบริษัท<svg class="i" aria-hidden="true"><use href="#right"/></svg></a></div>
-  <a href="about.html#inteqc"><img class="wd" src="img/logo-global.png" alt="">INTEQC GLOBAL</a>
-  <a href="about.html#labinter"><img class="wd" src="img/logo-labinter.png" alt="">LAB INTER</a>
-  <a href="about.html#berg"><img src="img/logo-bergschmidt.png" alt="">Berg + Schmidt</a>
+  <div class="coh"><h2>กลุ่มธุรกิจของเรา</h2><a class="go" href="about.html">ดูทุกบริษัท<svg class="i" aria-hidden="true"><use href="#right"/></svg></a><span class="coa"><button type="button" aria-label="เลื่อนไปทางซ้าย"><svg class="i flip" aria-hidden="true"><use href="#right"/></svg></button><button type="button" aria-label="เลื่อนไปทางขวา"><svg class="i" aria-hidden="true"><use href="#right"/></svg></button></span></div>
+  <div class="cot">
+    <a href="about.html#inteqc"><img src="img/logo-global.png" alt="">INTEQC GLOBAL</a>
+    <a href="about.html#labinter"><img src="img/logo-labinter.png" alt="">LAB INTER</a>
+    <a href="about.html#flourmill"><img src="img/logo-flourmill.png" alt="">INTEQC FLOUR MILL</a>
+    <a href="about.html#foods"><img src="img/logo-foods.png" alt="">INTEQC FOODS</a>
+    <a href="about.html#breeder"><img src="img/logo-breeder.png" alt="">INTEQC Swine Breeder</a>
+    <a href="about.html#isw"><img src="img/logo-swinefarm.png" alt="">INTEQC Swine Farm</a>
+    <a href="about.html#laos"><img src="img/logo-swinefarm-la.png" alt="">INTEQC Swine Farm (Laos)</a>
+    <a href="about.html#berg"><img src="img/logo-bergschmidt.png" alt="" class=bg>Berg + Schmidt</a>
+  </div>
 </div></section>
+<script>
+/* แถวบริษัท: ปุ่มลูกศรเลื่อนทีละช่วง บนมือถือใช้ปัด */
+(function(){
+  var t=document.querySelector('.cot'),b=document.querySelectorAll('.coa button');
+  function on(){var m=t.scrollWidth-t.clientWidth;b[0].disabled=t.scrollLeft<4;b[1].disabled=t.scrollLeft>m-4;b[0].parentNode.hidden=m<4}
+  function go(d){t.scrollBy({left:d*(t.firstElementChild.offsetWidth+14)*Math.max(1,Math.floor(t.clientWidth/(t.firstElementChild.offsetWidth+14))-1),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  b[0].onclick=function(){go(-1)};b[1].onclick=function(){go(1)};t.addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on();
+})();
+</script>
 <section class="tl rd">
   <div class="hd"><div><h2>ทีมและหลักการ</h2><p>ข้อความตัวอย่างสำหรับแสดงหน้าตาเว็บ</p></div></div>
   <div class="read">
