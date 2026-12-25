@@ -57,9 +57,25 @@
     [{k:'',c:'ทั้งหมด',z:A.length}].concat(D.map(function(d){return{k:d.k,c:d.c,z:A.filter(function(x){return x.d===d}).length}})).forEach(function(q){if(!q.z)return;var b=el('button',null,q.c);b.type='button';b.value=q.k;b.appendChild(el('small',null,q.z));b.onclick=function(){show(q.k)};T.appendChild(b);B.push(b)});
     show('');
   }
+  /* ---- หน้ารวม Articles: วางหน้าแรกของเอกสารเป็นแผ่นบนพื้นสีเรียบ เรื่องที่ไม่มีภาพคมชัดใช้ปกตัวหนังสือ ---- */
+  function articles(){
+    var KD={slide:['สไลด์','photo'],ebook:['E-book','book'],pic:['ภาพกิจกรรม','photo'],vid:['วิดีโอ','play'],doc:['เอกสาร','folder'],text:['บทความ','bulb']};
+    var L=D[0].t.map(function(t,i){var o={t:t,h:'#'+D[0].k+'/'+(i+1),n:t.t.replace(/\.{4,}/g,' … ').replace(/_/g,' ')},s=0,g=0;
+      t.p.forEach(function(y){if(y.i){s++;o.u=o.u||y.i}if(y.g){g+=y.g.length;o.g=o.g||y.g[0]}if(y.v)o.v=1;(y.f||[]).forEach(function(f){var m=/^ebook\/(\d+)\.pdf$/.exec(f[2]||'');if(m)o.e='ebook/'+m[1]+'/1.webp';else o.f=1})});
+      o.k=s?'slide':o.e?'ebook':g?'pic':o.v?'vid':o.f?'doc':'text';o.u=o.u||o.e||o.g;o.m=s?'สไลด์ '+s+' หน้า':g&&o.k==='pic'?g+' รูป':KD[o.k][0];if(/\.svg$/.test(t.im||'')){o.u=t.im;o.full=1}return o});
+    function cover(o){var P=el('span','ar-p k-'+o.k+(o.full?' full':''));
+      function word(){P.textContent='';P.className='ar-p k-'+o.k;var s=el('span','ar-s tx');s.appendChild(ico(KD[o.k][1]));s.appendChild(el('b',null,o.n));s.appendChild(el('small',null,KD[o.k][0]));P.appendChild(s)}
+      if(!o.u){word();return P}
+      var m=pic(o.u).querySelector('img');m.className='ar-s';m.onerror=word;m.onload=function(){if(m.naturalHeight>m.naturalWidth*1.6)m.classList.add('tall')};P.appendChild(m);return P}
+    function item(o,big){var a=lk(o.h);a.className=big?'ar-1':'ar-c';a.appendChild(cover(o));var b=el('span','ar-t');if(big)b.appendChild(el('em',null,'ล่าสุด'));b.appendChild(el(big?'h2':'h3',null,o.n));b.appendChild(el('small',null,[o.m,o.t.d].filter(Boolean).join(' · ')));if(big)b.appendChild(el('span','btn','อ่านต่อ'));a.appendChild(b);return a}
+    C.className='ar fd';var T=el('div','fd-t'),O=el('div'),B=[];T.setAttribute('role','group');T.setAttribute('aria-label','เลือกประเภท');
+    function show(k){B.forEach(function(b){b.setAttribute('aria-pressed',b.value===k)});O.textContent='';var M=L.filter(function(o){return!k||o.k===k}),G=el('div','ar-g');if(!k&&M.length>3)O.appendChild(item(M.shift(),1));M.forEach(function(o){G.appendChild(item(o))});O.appendChild(G)}
+    var ks=Object.keys(KD).filter(function(k){return L.some(function(o){return o.k===k})});
+    if(ks.length>1){[''].concat(ks).forEach(function(k){var b=el('button',null,k?KD[k][0]:'ทั้งหมด');b.type='button';b.value=k;b.appendChild(el('small',null,L.filter(function(o){return!k||o.k===k}).length));b.onclick=function(){show(k)};T.appendChild(b);B.push(b)});C.appendChild(T)}
+    C.appendChild(O);show('')}
   if(K==='browse')browse();else if(K==='feed')feed();else
   if(K==='articles'){
-    D[0].t.forEach(function(t,i){var a=el('article','card pic'),b=el('div','bd');a.appendChild(pic(t.im,'book'));b.appendChild(h2('#a/'+(i+1),t.t));b.appendChild(el('div','n',t.d));a.appendChild(b);C.appendChild(a)});
+    articles();
   }else D.forEach(function(d){
     var full=d.t.filter(function(t){return t.p.length}),off=!full.length,a=el('article','card'+(K==='icon'?'':' pic'+(K==='logo'&&/logo-/.test(d.im)?' logo':''))+(off?' off':'')),b=a,h='#'+d.k;
     if(K==='icon'){
@@ -69,9 +85,8 @@
     if(K!=='logo'&&!off){var u=el('ul');d.t.map(function(t,i){return[t,i]}).filter(function(x){return x[0].p.length}).slice(0,3).forEach(function(x){var l=el('li');l.appendChild(lk('#'+d.k+'/'+(x[1]+1),x[0].t));u.appendChild(l)});b.appendChild(u)}
     b.appendChild(el('div','n',off?'ยังไม่มีข้อมูล':d.t.length+' หัวข้อ'));C.appendChild(a)});
   Q.addEventListener('input',function(){
-    var w=Q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);C.hidden=!!w.length;R.hidden=!w.length;R.textContent='';if(!w.length)return;var n=0;
-    D.forEach(function(d){d.t.forEach(function(t,i){var s=(t.t+' '+d.c+' '+d.n).toLowerCase();if(!w.every(function(x){return s.indexOf(x)>=0}))return;n++;if(n>80)return;
-      var a=lk('#'+d.k+'/'+(i+1));a.appendChild(el('b',null,t.t));if(D.length>1)a.appendChild(el('small',null,d.c));a.appendChild(el('em',null,t.p.length?'':'ว่าง'));R.appendChild(a)})});
+    var w=WORDS(Q.value),F=FIND(D,Q.value),n=F.length;C.hidden=!!w.length;R.hidden=!w.length;R.textContent='';if(!w.length)return;
+    F.slice(0,80).forEach(function(r){var a=lk('#'+D[r.d].k+'/'+(r.t+1)+'/'+(r.p+1));a.appendChild(MARK(el('b'),r.q.t,w));if(D.length>1)a.appendChild(el('small',null,D[r.d].c));if(r.sn)a.appendChild(MARK(el('span'),r.sn,w));a.appendChild(el('em',null,r.q.p.length?'':'ว่าง'));R.appendChild(a)});
     R.insertBefore(el('h2',null,n?'พบ '+n+' หัวข้อ':'ไม่พบหัวข้อที่ค้นหา'),R.firstChild);
   });
 })();

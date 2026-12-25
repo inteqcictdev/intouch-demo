@@ -2,7 +2,7 @@
   var HUB=document.getElementById('hub'),RD=document.getElementById('rd'),TT=document.title;
   var D=window.CFC||window.DECKS,$=function(i){return document.getElementById(i)},c=0,t=0,p=0;
   var G={c:'CFC ส่วนกลาง',d:'CFC1–CFC6',f:'คณะทำงาน FC'};
-  function el(n,a,x){var e=document.createElement(n);for(var k in a||{})if(k==='src'&&n==='img')PK(e,a[k]);else e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e}
+  function el(n,a,x){var e=document.createElement(n);for(var k in a||{})if(k==='src')PK(e,a[k]);else e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e}
   function ico(id){var s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS('http://www.w3.org/2000/svg','use');s.setAttribute('class','i');s.setAttribute('aria-hidden','true');u.setAttribute('href','#'+id);s.appendChild(u);return s}
   ['c','d','f'].forEach(function(g){if(!D.some(function(x){return x.g===g}))return;var o=el('optgroup',{label:G[g]});D.forEach(function(x,i){if(x.g===g)o.appendChild(el('option',{value:i},x.c+'  '+x.n))});$('com').appendChild(o)});
   D.forEach(function(x,i){if(!x.g)$('com').appendChild(el('option',{value:i},x.c))});if(D.length<2)$('com').parentNode.hidden=true;
@@ -38,41 +38,111 @@
 
   function list(){
     var x=D[c];$('com').value=c;$('cc').textContent=x.c;$('cn').textContent=x.n;var l=$('tl');l.textContent='';
-    x.t.forEach(function(q,i){var b=el('button',{type:'button','class':(q.l?'sub ':'')+(q.p.length?'':'no')},null);b.appendChild(el('span',null,q.t));b.appendChild(el('small',null,q.p.length&&q.p[0].ti?q.p.filter(function(y){return y.ti}).length+' คลิป':q.p.length?q.p.length+' หน้า':'ว่าง'));b.onclick=function(){go(c,i,0)};l.appendChild(b)});
+    x.t.forEach(function(q,i){var b=el('button',{type:'button','class':(q.l?'sub ':'')+(q.p.length?'':'no')},null);b.appendChild(el('span',null,q.t));b.appendChild(el('small',null,count(q)));b.onclick=function(){go(c,i,0)};l.appendChild(b)});
     l.scrollTop=0;
   }
   function strip(){
     var q=D[c].t[t],s=$('st'),g=$('pg');s.textContent='';g.textContent='';s.scrollLeft=0;
-    (q?q.p:[]).forEach(function(x,i){
+    (q&&!kind(q)?q.p:[]).forEach(function(x,i){
       g.appendChild(el('option',{value:i},i+1));
       var b=el('button',{type:'button','aria-label':'หน้า '+(i+1)}),w=el('span');
-      if(x.ti){w.appendChild(el('img',{src:x.im,alt:'',loading:'lazy'}));b.title=x.ti;b.setAttribute('aria-label','คลิป '+x.ti)}else if(x.v||x.m)w.textContent='วิดีโอ';else if(x.i||x.g){var m=el('img',{src:x.g?x.g[0]:x.s,alt:'',loading:'lazy'});m.onerror=function(){m.remove();w.textContent='ภาพ'};w.appendChild(m)}else w.textContent=x.n||'เนื้อหา';
+      if(x.v)w.textContent='วิดีโอ';else if(x.i){var m=el('img',{src:x.s,alt:'',loading:'lazy'});m.onerror=function(){m.remove();w.textContent='ภาพ'};w.appendChild(m)}else w.textContent=x.n||'เนื้อหา';
       b.appendChild(w);b.appendChild(document.createTextNode(i+1));b.onclick=function(){go(c,t,i)};s.appendChild(b)});
     s.hidden=!q||q.p.length<2;
   }
   function msg(a,b){var m=el('div',{'class':'msg'});m.appendChild(el('b',null,a));m.appendChild(document.createTextNode(b));return m}
-  function draw(){
-    var q=D[c].t[t],x=q&&q.p[p],s=$('sl');s.textContent='';
-    if(!q)s.appendChild(msg(HUB?'ยังไม่มีข้อมูลในหมวดนี้':'ยังไม่มีหัวข้อในคณะทำงานนี้',HUB?'เลือกหมวดอื่นจากด้านบน':'เลือกคณะทำงานอื่นจากด้านบน'));
-    else if(!x)s.appendChild(msg('หัวข้อนี้ยังไม่มีเนื้อหา','เลือกหัวข้ออื่นที่มีจำนวนหน้ากำกับ'));
-    else if(x.ti&&!x.m){var nv0=el('div',{'class':'nv'});nv0.appendChild(el('img',{src:x.im,alt:''}));nv0.appendChild(el('p',null,x.w||'คลิปนี้ยังไม่มีไฟล์วิดีโอ'));s.appendChild(nv0)}
-    else if(x.m){var mv=el('video',{controls:'',playsinline:'',preload:'metadata',src:x.m,poster:x.im||'','aria-label':x.ti||q.t});mv.onerror=function(){s.textContent='';s.appendChild(msg('เปิดวิดีโอไม่ได้','ลองเปิดหน้านี้ใหม่อีกครั้ง'))};s.appendChild(mv)}
-    else if(x.v)s.appendChild(msg('หน้านี้เป็นวิดีโอ','เว็บตัวอย่างนี้ยังไม่รวมวิดีโอ เพราะไฟล์มีขนาดใหญ่'));
-    else if(x.x)s.appendChild(msg('ไม่พบภาพของหน้านี้','ไฟล์ภาพถูกลบไปจากระบบเดิมแล้ว'));
-    else if(x.i){var m=el('img',{src:x.i,alt:q.t+' หน้า '+(p+1)});m.onerror=function(){s.textContent='';s.appendChild(msg('เปิดภาพหน้านี้ไม่ได้','ลองเปิดหน้านี้ใหม่อีกครั้ง'))};s.appendChild(m)}
-    else{
+  function pageOf(q,x){
       var g=el('div',{'class':'pg'});
       if(x.n)g.appendChild(el('h3',null,x.n));
-      if(x.g){var A=el('div',{'class':'gal'}),base=0;q.p.slice(0,p).forEach(function(y){if(y.g)base+=y.g.length});x.g.forEach(function(u,i){var b=el('button',{type:'button','aria-label':'ขยายรูปที่ '+(base+i+1)}),m=el('img',{src:u,alt:'',loading:'lazy'});b.appendChild(m);b.onclick=function(){zoom(q,base+i)};A.appendChild(b)});g.appendChild(A)}
       if(x.h){var r=el('div',{'class':'rich'});r.innerHTML=x.h;[].forEach.call(r.querySelectorAll('img[data-p]'),function(m){PK(m,m.getAttribute('data-p'))});g.appendChild(r)}
       if(x.tr){var T=el('table'),h=el('tr');(x.th||[]).forEach(function(y){h.appendChild(el('th',null,y))});T.appendChild(h);
         x.tr.forEach(function(r){var w=el('tr');r.forEach(function(y){var d=el('td');if(/^[^\s@]+@[^\s@]+$/.test(y))d.appendChild(el('a',{href:'mailto:'+y},y));else d.textContent=y;w.appendChild(d)});T.appendChild(w)});g.appendChild(T)}
       if(x.f){var F=el('div',{'class':'fl'});if(x.f.some(function(f){return !f[2]}))g.appendChild(el('p',{'class':'fnote'},'ชุดนี้แสดงเฉพาะรายชื่อไฟล์ ยังไม่ได้แนบตัวไฟล์มาด้วย'));x.f.forEach(function(f){var a=el(f[2]?'a':'span',!f[2]?{'class':'na'}:/^\w+\.html/.test(f[2])?{href:f[2]}:{href:f[2],target:'_blank',rel:'noopener'}),d=el('div');a.appendChild(el('i',null,ext(f)));d.appendChild(el('b',null,f[0]));d.appendChild(el('small',null,f[1]));a.appendChild(d);if(f[2])a.appendChild(ico('right'));F.appendChild(a)});g.appendChild(F)}
-      s.appendChild(g);
+      return g}
+  /* ---- หน้าที่ไม่ใช้กรอบ slide: คลิป (clips) อัลบั้มภาพ (album) ประวัติ (hist) ---- */
+  /* มีสไลด์เกิน 3 หน้า หรือเป็นสไลด์ล้วนตั้งแต่ 2 หน้า = ใช้กรอบ slide นอกนั้นแสดงต่อกันเป็นหน้าอ่าน (read) */
+  function kind(q){if(q&&q.k0===undefined)q.k0=kind0(q);return q?q.k0:''}
+  function kind0(q){return!q||!q.p.length?'':q.hs?'hist':q.p[0].ti?'clips':q.p.some(function(y){return y.g})?'album':slides(q)?'':'read'}
+  function slides(q){var n=q.p.filter(function(y){return y.i||y.x}).length,m=q.p.filter(function(y){return y.h||y.tr||y.f}).length;return n>3||n>1&&!m||!n&&!m}
+  function vids(q){return q.p.filter(function(y){return y.ti})}
+  function pics(q){var a=[];q.p.forEach(function(y){(y.g||[]).forEach(function(u,i){a.push({u:u,r:y.r&&y.r[i]||1.5})})});return a}
+  function count(q){var k=kind(q);return k==='clips'?vids(q).length+' คลิป':k==='album'?pics(q).length.toLocaleString()+' รูป':k==='hist'?q.hs.span:k==='read'?'':q.p.length?q.p.length+' หน้า':'ว่าง'}
+  function foot(W){var n=nextTopic();if(n<0)return;var b=el('button',{type:'button','class':'ow-n'}),s=el('span');s.appendChild(el('small',null,'หัวข้อถัดไป'));s.appendChild(el('b',null,D[c].t[n].t));b.appendChild(s);b.appendChild(ico('right'));b.onclick=function(){go(c,n,0)};W.appendChild(b)}
+
+  /* ข้อความ ตาราง ไฟล์แนบ: ต่อกันเป็นหน้าเดียว ไม่ต้องเลื่อนในกรอบ */
+  function doc(q){var W=el('div',{'class':'dc'});
+    q.p.forEach(function(y){if(y.v)return;if(y.i||y.x){var z=el('div',{'class':'pg ow-c shot'});if(y.x)z.appendChild(msg('ไม่พบภาพของหน้านี้','ไฟล์ภาพถูกลบไปจากระบบเดิมแล้ว'));else{var zb=el('button',{type:'button','aria-label':'ขยายภาพ'});zb.appendChild(el('img',{src:y.i,alt:q.t}));zb.onclick=function(){look([{u:y.i}],0,q.t)};z.appendChild(zb)}W.appendChild(z);return}var a=pageOf(q,y),logo=/x43cbb5338939/.test(y.h||'');if(logo&&q.p.length>1&&!a.textContent.trim()&&a.querySelectorAll('img').length<2)return;a.className+=' ow-c';W.appendChild(a);
+      [].forEach.call(a.querySelectorAll('.rich img'),function(m){if(m.closest('a[href]:not([href=""])'))return;function fit(){if(!m.naturalWidth)return;if(m.naturalWidth<420)m.className='nat';else m.className=logo?'sm':m.naturalWidth/m.naturalHeight<1.3?'mid':'wide'}m.loading='eager';m.addEventListener('load',fit);if(m.complete)fit();m.addEventListener('click',function(){if(m.naturalWidth>=420)look([{u:m.getAttribute('data-p')||m.getAttribute('src')}],0,q.t)})})});
+    var v=q.p.filter(function(y){return y.v}).length;if(v)W.appendChild(el('p',{'class':'al-v'},'หัวข้อนี้มีวิดีโออีก '+v+' คลิป ยังไม่ได้รวมไฟล์มาด้วย'));
+    foot(W);return W}
+
+  /* อัลบั้ม: เรียงรูปเต็มแถวตามสัดส่วนจริง แสดงทีละ 60 รูป */
+  function album(q){
+    var L=pics(q),W=el('div',{'class':'al'}),G=el('div',{'class':'al-g'}),M=el('button',{type:'button','class':'al-m'}),n=0,row=0,wide;
+    q.p.forEach(function(y){if(y.h||y.tr){var a=pageOf(q,y);a.className+=' ow-c';W.appendChild(a)}});
+    function tile(i){var y=L[i],b=el('button',{type:'button','class':'al-t','aria-label':'เปิดรูปที่ '+(i+1),style:'--r:'+y.r}),m=el('img',{src:y.u,alt:'',loading:'lazy'});
+      m.onload=function(){var r=m.naturalWidth/m.naturalHeight;if(r&&Math.abs(r-y.r)>.03){y.r=r;b.style.setProperty('--r',r)}};m.onerror=function(){y.bad=1;b.remove()};b.appendChild(m);b.onclick=function(){look(L,i,q.t)};return b}
+    function more(){var end=Math.min(n+60,L.length);
+      while(n<end){var w=wide>1000?1.5:wide>540?0:-1.5,full=w+(row%3?4.4:3),R=el('div',{'class':'al-r'}),s=0;
+        while(n<L.length&&(!s||s+L[n].r/2<full)){s+=L[n].r;R.appendChild(tile(n));n++}
+        if(s<full*.8)R.appendChild(el('i',{style:'flex-grow:'+(full-s)}));G.appendChild(R);row++}
+      M.hidden=n>=L.length;M.textContent='แสดงรูปเพิ่ม (เหลืออีก '+(L.length-n).toLocaleString()+' รูป)'}
+    function build(){var x=n;G.textContent='';n=row=0;do more();while(n<x)}
+    M.onclick=more;W.appendChild(G);W.appendChild(M);wide=$('sl').offsetWidth;more();
+    new ResizeObserver(function(e,o){if(!W.isConnected)return;var v=W.offsetWidth,z=function(k){return k>1000?2:k>540?1:0};if(v&&z(v)!==z(wide)){wide=v;build()}}).observe(W);
+    var v=q.p.filter(function(y){return y.v}).length;if(v)W.appendChild(el('p',{'class':'al-v'},'หัวข้อนี้มีวิดีโออีก '+v+' คลิป ยังไม่ได้รวมไฟล์มาด้วย'));
+    q.p.forEach(function(y){if(y.f){var a=pageOf(q,y);a.className+=' ow-c';W.appendChild(a)}});
+    foot(W);return W}
+
+  /* ดูรูปใหญ่: ปุ่มซ้ายขวา ปัดนิ้ว แถบรูปเล็ก และเล่นต่อเนื่อง */
+  var K,kl,ki,kt,kn;
+  function look(L,i,title,play){
+    if(!K){K=el('dialog',{'class':'lk','aria-label':'ดูรูปขนาดใหญ่'});
+      K.innerHTML='<header><p><b></b><span></span></p><button type="button" class="lk-p"></button><button type="button" class="lk-x">ปิด</button></header><div class="lk-m"><button type="button" class="lk-a" aria-label="รูปก่อนหน้า"><svg class="i flip" aria-hidden="true"><use href="#right"/></svg></button><figure></figure><button type="button" class="lk-b" aria-label="รูปถัดไป"><svg class="i" aria-hidden="true"><use href="#right"/></svg></button></div><div class="lk-s"></div>';
+      document.body.appendChild(K);var f=function(s){return K.querySelector(s)},sx=null;
+      f('.lk-x').onclick=function(){K.close()};f('.lk-a').onclick=function(){run(0);show(ki-1)};f('.lk-b').onclick=function(){run(0);show(ki+1)};f('.lk-p').onclick=function(){run(!kt)};
+      K.addEventListener('close',function(){run(0)});
+      K.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();run(0);show(ki+(e.key==='ArrowRight'?1:-1))}});
+      f('figure').onclick=function(e){if(e.target===this)K.close()};
+      f('.lk-m').addEventListener('touchstart',function(e){sx=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+      f('.lk-m').addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>45){run(0);show(ki+(d<0?1:-1))}})}
+    kl=L.filter(function(y){return!y.bad});kn=title;K.classList.toggle('one',kl.length<2);K.showModal();show(Math.max(0,kl.indexOf(L[i])));run(play)}
+  function run(on){clearInterval(kt);kt=on?setInterval(function(){show(ki+1)},4000):0;var b=K.querySelector('.lk-p');b.textContent=on?'หยุดเล่น':'เล่นต่อเนื่อง'}
+  function show(i){
+    var n=kl.length,F=K.querySelector('figure'),S=K.querySelector('.lk-s'),m,j;ki=(i+n)%n;
+    m=el('img',{src:kl[ki].u,alt:kn+' รูปที่ '+(ki+1)});m.onerror=function(){F.textContent='เปิดรูปนี้ไม่ได้'};F.textContent='';F.appendChild(m);
+    K.querySelector('b').textContent=kn;K.querySelector('p span').textContent=n>1?(ki+1).toLocaleString()+' จาก '+n.toLocaleString():'';
+    S.textContent='';if(n<2)return;
+    for(j=Math.max(0,ki-9);j<Math.min(n,ki+10);j++)(function(j){var b=el('button',{type:'button','aria-label':'รูปที่ '+(j+1),'aria-current':j===ki});b.appendChild(el('img',{src:kl[j].u,alt:''}));b.onclick=function(){run(0);show(j)};S.appendChild(b);if(j===ki)setTimeout(function(){S.scrollLeft=b.offsetLeft-S.offsetLeft-S.clientWidth/2+b.offsetWidth/2})})(j)}
+  var sh=el('button',{type:'button','class':'ghost al-p'});sh.appendChild(ico('play'));sh.appendChild(el('span',null,'เล่นต่อเนื่อง'));$('fs').after(sh);sh.onclick=function(){look(pics(D[c].t[t]),0,D[c].t[t].t,true)};
+  /* คลิป (ข้อมูลมาจาก video-data.js ผ่าน vdo-company.js) */
+  function thumb(y){var a=el('span',{'class':'cv-t'});a.appendChild(el('img',{src:y.im,alt:'',loading:'lazy'}));if(y.du)a.appendChild(el('em',null,y.du));return a}
+  function clips(q){
+    var x=q.p[p],L=q.p.filter(function(y){return y.ti}),W=el('div',{'class':'cv'}),b=el(x.m?'button':'div',x.m?{type:'button','class':'cv-p','aria-label':'เล่นวิดีโอ '+x.ti}:{'class':'cv-p'}),i=el('div',{'class':'cv-i'}),k=el('div',{'class':'cv-k'});
+    b.appendChild(el('img',{src:x.im,alt:''}));
+    if(x.m){var o=el('span',{'class':'cv-o'});o.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.200v13.600a.8.800 0 0 0 1.200.7l11-6.800a.8.800 0 0 0 0-1.400l-11-6.800A.8.800 0 0 0 8 5.200z"/></svg>';b.appendChild(o);if(x.du)b.appendChild(el('em',null,x.du));
+      b.onclick=function(){var h=el('div',{'class':'cv-p'}),v=el('video',{controls:'',playsinline:'',src:x.m,poster:x.im,'aria-label':x.ti});v.onerror=function(){h.textContent='';h.appendChild(el('p',null,'เปิดวิดีโอไม่ได้ ลองเปิดหน้านี้ใหม่อีกครั้ง'))};h.appendChild(v);W.replaceChild(h,b);var r=v.play();if(r&&r.catch)r.catch(function(){});v.focus()}}
+    else b.appendChild(el('p',null,x.w||'คลิปนี้ยังไม่มีไฟล์วิดีโอ'));
+    W.appendChild(b);i.appendChild(el('h3',null,x.ti));i.appendChild(el('p',null,[D[c].c,x.dt&&'อัปเดต '+x.dt,x.no].filter(Boolean).join(' · ')));W.appendChild(i);
+    if(L.length>1){W.appendChild(el('h4',null,'คลิปอื่นของ '+D[c].c));var g=el('div',{'class':'cv-g'});L.forEach(function(y,n){if(n===p)return;var a=el('button',{type:'button'}),d=el('span',{'class':'cv-n'});a.appendChild(thumb(y));d.appendChild(el('b',null,y.ti));d.appendChild(el('small',null,y.dt||''));a.appendChild(d);a.onclick=function(){go(c,t,n);var P=$('sl').querySelector('.cv-p');if(P.focus)P.focus({preventScroll:true});var r=$('tt').getBoundingClientRect().top;if(r<80)scrollTo({top:scrollY+r-100,behavior:'smooth'})};g.appendChild(a)});W.appendChild(g)}
+    var A=el('a',{href:'video.html'},'ดูคลิปของทุกบริษัท');A.appendChild(ico('right'));k.appendChild(A);
+    q.p.forEach(function(y){(y.f||[]).forEach(function(f){if(!f[2])return;var e=el('a',/^\w+\.html/.test(f[2])?{href:f[2]}:{href:f[2],target:'_blank',rel:'noopener'},f[0]);e.appendChild(ico('right'));k.appendChild(e)})});
+    W.appendChild(k);foot(W);return W}
+  function hist(q){var W=window.drawHistory(q.hs,el,look);foot(W);return W}
+  function draw(){
+    var q=D[c].t[t],k=kind(q),s=$('sl');if(k&&!(k==='clips'&&q.p[p].ti))p=0;var x=q&&q.p[p];s.textContent='';document.querySelector('.view').className='view'+(k?' own v-'+k:'');
+    if(!q)s.appendChild(msg(HUB?'ยังไม่มีข้อมูลในหมวดนี้':'ยังไม่มีหัวข้อในคณะทำงานนี้',HUB?'เลือกหมวดอื่นจากด้านบน':'เลือกคณะทำงานอื่นจากด้านบน'));
+    else if(!x)s.appendChild(msg('หัวข้อนี้ยังไม่มีเนื้อหา','เลือกหัวข้ออื่นที่มีจำนวนหน้ากำกับ'));
+    else if(k)s.appendChild(k==='clips'?clips(q):k==='album'?album(q):k==='read'?doc(q):hist(q));
+    else if(x.v)s.appendChild(msg('หน้านี้เป็นวิดีโอ','เว็บตัวอย่างนี้ยังไม่รวมวิดีโอ เพราะไฟล์มีขนาดใหญ่'));
+    else if(x.x)s.appendChild(msg('ไม่พบภาพของหน้านี้','ไฟล์ภาพถูกลบไปจากระบบเดิมแล้ว'));
+    else if(x.i){var m=el('img',{src:x.i,alt:q.t+' หน้า '+(p+1)});m.onerror=function(){s.textContent='';s.appendChild(msg('เปิดภาพหน้านี้ไม่ได้','ลองเปิดหน้านี้ใหม่อีกครั้ง'))};s.appendChild(m)}
+    else{
+      s.appendChild(pageOf(q,x));
     }
-    $('tt').textContent=q?q.t:D[c].n;$('td').textContent=x&&x.ti?x.ti+(x.dt?' · อัปเดต '+x.dt:''):q&&q.d?'อัปเดต '+q.d:'';
+    $('tt').textContent=q?q.t:D[c].n;$('td').textContent=[k==='clips'||k==='album'?count(q):'',q&&q.d&&k!=='clips'?'อัปเดต '+q.d:''].filter(Boolean).join(' · ');
     var n=q?q.p.length:0,nt=nextTopic();
-    bar(n);
+    bar(k?0:n);
     $('pg').value=p;$('pg').disabled=n<2;$('of').textContent='จาก '+n;
     $('pv').disabled=p===0&&prevTopic()<0;
     $('nx').disabled=p>=n-1&&nt<0;$('nl').textContent=p>=n-1&&nt>=0?'หัวข้อถัดไป':'ถัดไป';
@@ -84,22 +154,15 @@
     history.replaceState(null,'','#'+D[c].k+'/'+(t+1)+'/'+(p+1));
     size();
   }
-  var Z,zl,zi;
-  function zoom(q,i){
-    if(!Z){Z=el('dialog',{'class':'zoom','aria-label':'ดูรูปขนาดใหญ่'});Z.appendChild(el('p'));var x=el('button',{type:'button','class':'x'},'ปิด'),a=el('button',{type:'button','class':'p','aria-label':'รูปก่อนหน้า'},'‹'),b=el('button',{type:'button','class':'q','aria-label':'รูปถัดไป'},'›');
-      Z.appendChild(x);Z.appendChild(a);Z.appendChild(el('img',{alt:''}));Z.appendChild(b);document.body.appendChild(Z);x.onclick=function(){Z.close()};a.onclick=function(){zs(-1)};b.onclick=function(){zs(1)};
-      Z.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();zs(e.key==='ArrowRight'?1:-1)}})}
-    zl=[];q.p.forEach(function(y){if(y.g)zl=zl.concat(y.g)});zi=i;zs(0);Z.showModal()}
-  function zs(d){zi=(zi+d+zl.length)%zl.length;PK(Z.querySelector('img'),zl[zi]);Z.querySelector('p').textContent='รูปที่ '+(zi+1)+' จาก '+zl.length}
-  function go(a,b,d){var nc=a!==c,nt=nc||b!==t;c=a;t=b;p=d;if(nc)list();if(nt)strip();draw()}
-  function step(d){var n=D[c].t[t]?D[c].t[t].p.length:0;if(d>0){if(p<n-1)go(c,t,p+1);else{var x=nextTopic();if(x>=0)go(c,x,0)}}else{if(p>0)go(c,t,p-1);else{var y=prevTopic();if(y>=0)go(c,y,D[c].t[y].p.length-1)}}}
+  function go(a,b,d){var nc=a!==c,nt=nc||b!==t;c=a;t=b;p=d;if(nc)list();if(nt)strip();draw();if(nt){var y=$('tt').getBoundingClientRect().top;if(y<0)scrollTo({top:scrollY+y-100,behavior:'instant'})}}
+  function step(d){if(kind(D[c].t[t]))return;var n=D[c].t[t]?D[c].t[t].p.length:0;if(d>0){if(p<n-1)go(c,t,p+1);else{var x=nextTopic();if(x>=0)go(c,x,0)}}else{if(p>0)go(c,t,p-1);else{var y=prevTopic();if(y>=0)go(c,y,kind(D[c].t[y])?0:D[c].t[y].p.length-1)}}}
   function size(){var v=document.querySelector('.view');if(innerWidth>860&&!$('stage').classList.contains('full'))document.querySelector('.topics').style.setProperty('--dh',v.offsetHeight+'px')}
 
   $('com').onchange=function(){var k=+this.value;go(k,first(k),0)};
   $('pg').onchange=function(){go(c,t,+this.value)};
   $('pv').onclick=function(){step(-1)};$('nx').onclick=function(){step(1)};
-  document.addEventListener('keydown',function(e){if(/^(SELECT|INPUT|TEXTAREA|VIDEO)$/.test(e.target.tagName)||e.altKey||e.metaKey||e.ctrlKey)return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();step(-1)}});
-  var x0=null;$('sl').addEventListener('touchstart',function(e){x0=e.touches.length===1&&e.target.tagName!=='VIDEO'?e.touches[0].clientX:null},{passive:true});
+  document.addEventListener('keydown',function(e){if(/^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName)||e.altKey||e.metaKey||e.ctrlKey)return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();step(-1)}});
+  var x0=null;$('sl').addEventListener('touchstart',function(e){x0=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
   $('sl').addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)step(d<0?1:-1);x0=null});
   var S=$('stage'),cx=el('button',{type:'button','class':'ghost cx','aria-label':'ออกจากเต็มจอ'},'ปิด'),was=false;S.querySelector('.ctl').appendChild(cx);
   function full(on){S.classList.toggle('full',on);document.documentElement.classList.toggle('lock',on);
@@ -115,6 +178,23 @@
     var h=decodeURIComponent(location.hash.slice(1)).split('/'),k=0;D.forEach(function(x,i){if(x.k===h[0])k=i});
     var a=h[1]?Math.min(Math.max(h[1]-1||0,0),Math.max(D[k].t.length-1,0)):first(k),n=D[k].t[a]?D[k].t[a].p.length:0,b=Math.min(Math.max(h[2]-1||0,0),Math.max(n-1,0));
     c=k;t=a;p=b;list();strip();draw()}
+  /* ช่องค้นหาในหน้าอ่าน */
+  (function(){
+    var pk=document.querySelector('.cfc-hd .pick'),T=el('div',{'class':'tools'}),B=el('div',{'class':'fnd'}),L=el('label',{'class':'pick'},'ค้นหาหัวข้อและเนื้อหา'),F=el('span',{'class':'find'}),I=el('input',{type:'search',id:'rq',placeholder:'พิมพ์คำที่ต้องการหา',autocomplete:'off'}),O=el('div',{'class':'fnd-r',hidden:'','aria-live':'polite'}),max;
+    F.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg>';F.appendChild(I);L.appendChild(F);B.appendChild(L);B.appendChild(O);pk.before(T);T.appendChild(B);T.appendChild(pk);if(pk.hidden)T.classList.add('solo');
+    function close(){O.hidden=true}
+    function run(){O.textContent='';var w=WORDS(I.value);if(!w.length){close();return}var R=FIND(D,I.value);O.hidden=false;
+      O.appendChild(el('p',null,R.length?'พบ '+R.length.toLocaleString()+' หัวข้อ':'ไม่พบ "'+I.value.trim()+'" ลองใช้คำที่สั้นลง'));
+      R.slice(0,max).forEach(function(r){var b=el('button',{type:'button'});b.appendChild(MARK(el('b'),r.q.t,w));if(D.length>1)b.appendChild(el('small',null,D[r.d].c+(D[r.d].g&&D[r.d].n?'  '+D[r.d].n:'')));if(r.sn)b.appendChild(MARK(el('span'),r.sn,w));if(!r.q.p.length)b.appendChild(el('em',null,'ว่าง'));
+        b.onclick=function(){close();go(r.d,r.t,r.p);var e=kind(r.q)==='read'&&r.p&&$('sl').querySelectorAll('.ow-c')[r.p];if(e)scrollTo({top:scrollY+e.getBoundingClientRect().top-100})};O.appendChild(b)});
+      if(R.length>max){var m=el('button',{type:'button','class':'more'},'แสดงเพิ่มอีก '+(R.length-max)+' หัวข้อ');m.onclick=function(){var n=max;max=999;run();var q=O.querySelectorAll('button')[n];if(q)q.focus()};O.appendChild(m)}O.scrollTop=0}
+    I.addEventListener('input',function(){max=30;run()});I.addEventListener('focus',function(){if(I.value&&O.hidden){max=30;run()}});
+    B.addEventListener('keydown',function(e){var A=[].slice.call(O.querySelectorAll('button')),i=A.indexOf(document.activeElement);
+      if(e.key==='Escape'){e.stopPropagation();close();I.focus()}
+      else if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!A.length||O.hidden)return;e.preventDefault();var j=i+(e.key==='ArrowDown'?1:-1);(j<0?I:A[Math.min(j,A.length-1)]).focus()}
+      else if(e.key==='Enter'&&e.target===I&&A[0]&&!O.hidden){e.preventDefault();A[0].click()}});
+    document.addEventListener('pointerdown',function(e){if(!B.contains(e.target))close()});
+  })();
   window.addEventListener('hashchange',route);route();
 
   var bg=document.querySelector('.burger'),nv=$('nav');
