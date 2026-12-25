@@ -1,7 +1,7 @@
 /* หน้าดูวิดีโอ: รายการคลิปอยู่ใน video-data.js
    ชนิดคลิป  f = ไฟล์ mp4, yt = รหัส YouTube, sp = ลิงก์ Microsoft Stream, ไม่มีทั้งสามอย่าง = ยังไม่มีไฟล์ */
 (function(){
-  var D=window.VIDEOS,$=function(i){return document.getElementById(i)},c=0,i=0;
+  var D=window.VIDEOS,$=function(i){return document.getElementById(i)},c=0,i=0,O='',pn=[];
   function el(n,k,t){var e=document.createElement(n);if(k)e.className=k;if(t!=null)e.textContent=t;return e}
   function ic(n){var s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS('http://www.w3.org/2000/svg','use');s.setAttribute('class','i');s.setAttribute('aria-hidden','true');u.setAttribute('href','#'+n);s.appendChild(u);return s}
   function cover(v){return v.im||(v.yt?'https://i.ytimg.com/vi/'+v.yt+'/hqdefault.jpg':'')}
@@ -21,17 +21,26 @@
     else b.appendChild(el('span','no',err||v.w||'คลิปนี้ยังไม่มีไฟล์วิดีโอ'));
     s.appendChild(b);
   }
-  function row(a,b,on){var v=D[a].v[b],r=el('a',on?'on':'');r.href='#'+D[a].k+'/'+(b+1);if(on)r.setAttribute('aria-current','true');r.appendChild(thumb(v));var t=el('span','tx');t.appendChild(el('b',null,v.t));t.appendChild(el('small',null,v.n||D[a].c));r.appendChild(t);return r}
+  function co(v){return v.co&&v.co.length?v.co.map(function(k){return window.VCO[k]}).join(', '):'ทุกบริษัท'}
+  function vis(a){var r=[];D[a].v.forEach(function(v,n){if(!O||(v.co||[]).indexOf(O)>=0)r.push(n)});return r}
+  function row(a,b,on){var v=D[a].v[b],r=el('a',on?'on':'');r.href='#'+D[a].k+'/'+(b+1);if(on)r.setAttribute('aria-current','true');r.appendChild(thumb(v));var t=el('span','tx');t.appendChild(el('b',null,v.t));t.appendChild(el('small',null,co(v)));r.appendChild(t);return r}
   function show(){
     var h=location.hash.slice(1).split('/');c=0;D.forEach(function(d,n){if(d.k===h[0])c=n});i=Math.min(Math.max((parseInt(h[1],10)||1)-1,0),D[c].v.length-1);
-    var d=D[c],v=d.v[i],T=$('vt'),L=$('vl');document.title=v.t+' : INTEQC in TOUCH';
-    T.textContent='';D.forEach(function(x,n){var b=el('button',null,x.c);b.type='button';b.setAttribute('aria-pressed',n===c);b.appendChild(el('small',null,x.v.length));b.onclick=function(){location.hash=x.k+'/1'};T.appendChild(b);if(n===c&&T.scrollWidth>T.clientWidth)T.scrollLeft=b.offsetLeft-T.offsetLeft-20});
-    poster();$('vc').textContent=d.c;$('vn').textContent=v.t;$('vd').textContent=[v.d&&'อัปเดต '+v.d,v.n].filter(Boolean).join(' · ');
-    $('vp').disabled=i===0;$('vx').disabled=i===d.v.length-1;
-    $('lh').textContent=d.c;$('lc').textContent=d.v.length+' คลิป';L.textContent='';var on;d.v.forEach(function(_,n){var r=row(c,n,n===i);if(n===i)on=r;L.appendChild(r)});
-    if(d.v.length<5){var o=[],n=0;while(o.length<6-d.v.length&&n<9){D.forEach(function(x,a){if(a!==c&&x.v[n]&&o.length<6-d.v.length)o.push([a,n])});n++}if(o.length){L.appendChild(el('p','mo','หมวดอื่น'));o.forEach(function(q){L.appendChild(row(q[0],q[1]))})}}
+    if(O&&vis(c).indexOf(i)<0){if(vis(c).length)i=vis(c)[0];else for(var z=0;z<D.length;z++)if(vis(z).length){c=z;i=vis(z)[0];break}}
+    var d=D[c],v=d.v[i],T=$('vt'),L=$('vl'),V=vis(c),at=V.indexOf(i);document.title=v.t+' : INTEQC in TOUCH';
+    T.textContent='';D.forEach(function(x,n){var q=vis(n);if(!q.length)return;var b=el('button',null,x.c);b.type='button';b.setAttribute('aria-pressed',n===c);b.appendChild(el('small',null,q.length));b.onclick=function(){location.hash=x.k+'/'+(q[0]+1)};T.appendChild(b);if(n===c&&T.scrollWidth>T.clientWidth)T.scrollLeft=b.offsetLeft-T.offsetLeft-20});
+    poster();$('vc').textContent=d.c;$('vn').textContent=v.t;$('vd').textContent=[co(v),v.d&&'อัปเดต '+v.d,v.n].filter(Boolean).join(' · ');
+    pn=[V[at-1],V[at+1]];$('vp').disabled=pn[0]==null;$('vx').disabled=pn[1]==null;
+    $('lh').textContent=d.c;$('lc').textContent=V.length+' คลิป';L.textContent='';var on;V.forEach(function(n){var r=row(c,n,n===i);if(n===i)on=r;L.appendChild(r)});
+    if(V.length<5){var o=[];for(var n=0;n<9;n++)D.forEach(function(x,a){var q=vis(a);if(a!==c&&q[n]!=null&&o.length<6-V.length)o.push([a,q[n]])});if(o.length){L.appendChild(el('p','mo','หมวดอื่น'));o.forEach(function(q){L.appendChild(row(q[0],q[1]))})}}
     var B=$('lb');B.scrollTop=on?Math.max(0,on.offsetTop-90):0;
   }
-  $('vp').onclick=function(){location.hash=D[c].k+'/'+i};$('vx').onclick=function(){location.hash=D[c].k+'/'+(i+2)};
+  var S=$('vo');[['','ทุกบริษัท']].concat(Object.keys(window.VCO).filter(function(k){return D.some(function(d){return d.v.some(function(v){return(v.co||[]).indexOf(k)>=0})})}).map(function(k){return[k,window.VCO[k]]})).forEach(function(x){var o=el('option',null,x[1]);o.value=x[0];S.appendChild(o)});
+  S.onchange=function(){O=S.value;show()};
+  $('vp').onclick=function(){location.hash=D[c].k+'/'+(pn[0]+1)};$('vx').onclick=function(){location.hash=D[c].k+'/'+(pn[1]+1)};
   addEventListener('hashchange',function(){show();var y=$('vs').getBoundingClientRect().top;if(y<60)scrollTo({top:scrollY+y-100,behavior:'smooth'})});show();
+
+  var bg=document.querySelector('.burger'),nv=$('nav');
+  bg.addEventListener('click',function(){var o=nv.classList.toggle('open');bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'ปิดเมนู':'เปิดเมนู')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nv.classList.contains('open')){bg.click();bg.focus()}});
 })();

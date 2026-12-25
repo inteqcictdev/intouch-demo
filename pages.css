@@ -111,3 +111,10 @@ body{min-height:100vh;display:flex;flex-direction:column}main{flex:1}
 .fd-h,.fd-h.n2,.fd-h.n3{grid-template-columns:minmax(0,1fr)}.fd-1 .im{flex:none;aspect-ratio:16/9;min-height:0}.fd-t{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--gut)*-1) 14px;padding:0 var(--gut);scrollbar-width:none}.fd-t::-webkit-scrollbar{display:none}}
 @media (max-width:620px){.fd-g{grid-template-columns:minmax(0,1fr);gap:12px}.fd-1 .bd{padding:16px 18px 20px}.fd-1 h2{font-size:21px}.fd-s .bd{padding:10px 14px}.fd-g a{display:grid;grid-template-columns:112px minmax(0,1fr);min-height:112px}.fd-g .im{aspect-ratio:auto;height:100%}.fd-g .im img{position:absolute;inset:0}.fd-g .bd{padding:10px 14px;align-self:center}.fd .fd-g .im.no>span svg{width:30px;height:30px}.fd-g .im em{left:8px;bottom:8px;font-size:12.5px;padding:2px 9px}.fd-g .im.no>span{width:58px;height:58px;border-radius:18px}.fd-g h3,.fd-s h3{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.bw *,.fd *{transition:none!important}}
+
+/* เมนู 9 ช่อง: จอโน้ตบุ๊กลดระยะห่าง จอที่ใช้ปุ่มเมนูเรียง 3 แถว */
+@media (min-width:1241px) and (max-width:1420px){.nav a{padding-left:10px;padding-right:10px}.top-in{gap:20px}}
+@media (min-width:601px) and (max-width:1240px){.nav.open{grid-template-columns:repeat(3,1fr)}}
+/* คลิปที่ยังไม่มีไฟล์ในหน้า About Us */
+.slide .nv{position:relative;width:100%;height:100%;min-height:0;overflow:hidden}.nv img{width:100%;height:100%;object-fit:cover;display:block}.nv p{position:absolute;left:0;right:0;bottom:0;margin:0;padding:56px 20px 20px;text-align:center;color:#fff;font:500 16.5px/1.5 var(--h);background:linear-gradient(transparent,rgba(15,8,14,.72))}
+@media (max-width:860px){.slide .nv{height:auto;aspect-ratio:16/9}}

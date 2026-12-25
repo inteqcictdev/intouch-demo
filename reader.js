@@ -2,7 +2,7 @@
   var HUB=document.getElementById('hub'),RD=document.getElementById('rd'),TT=document.title;
   var D=window.CFC||window.DECKS,$=function(i){return document.getElementById(i)},c=0,t=0,p=0;
   var G={c:'CFC ส่วนกลาง',d:'CFC1–CFC6',f:'คณะทำงาน FC'};
-  function el(n,a,x){var e=document.createElement(n);for(var k in a||{})if(k==='src')PK(e,a[k]);else e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e}
+  function el(n,a,x){var e=document.createElement(n);for(var k in a||{})if(k==='src'&&n==='img')PK(e,a[k]);else e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e}
   function ico(id){var s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS('http://www.w3.org/2000/svg','use');s.setAttribute('class','i');s.setAttribute('aria-hidden','true');u.setAttribute('href','#'+id);s.appendChild(u);return s}
   ['c','d','f'].forEach(function(g){if(!D.some(function(x){return x.g===g}))return;var o=el('optgroup',{label:G[g]});D.forEach(function(x,i){if(x.g===g)o.appendChild(el('option',{value:i},x.c+'  '+x.n))});$('com').appendChild(o)});
   D.forEach(function(x,i){if(!x.g)$('com').appendChild(el('option',{value:i},x.c))});if(D.length<2)$('com').parentNode.hidden=true;
@@ -38,7 +38,7 @@
 
   function list(){
     var x=D[c];$('com').value=c;$('cc').textContent=x.c;$('cn').textContent=x.n;var l=$('tl');l.textContent='';
-    x.t.forEach(function(q,i){var b=el('button',{type:'button','class':(q.l?'sub ':'')+(q.p.length?'':'no')},null);b.appendChild(el('span',null,q.t));b.appendChild(el('small',null,q.p.length?q.p.length+' หน้า':'ว่าง'));b.onclick=function(){go(c,i,0)};l.appendChild(b)});
+    x.t.forEach(function(q,i){var b=el('button',{type:'button','class':(q.l?'sub ':'')+(q.p.length?'':'no')},null);b.appendChild(el('span',null,q.t));b.appendChild(el('small',null,q.p.length&&q.p[0].ti?q.p.filter(function(y){return y.ti}).length+' คลิป':q.p.length?q.p.length+' หน้า':'ว่าง'));b.onclick=function(){go(c,i,0)};l.appendChild(b)});
     l.scrollTop=0;
   }
   function strip(){
@@ -46,7 +46,7 @@
     (q?q.p:[]).forEach(function(x,i){
       g.appendChild(el('option',{value:i},i+1));
       var b=el('button',{type:'button','aria-label':'หน้า '+(i+1)}),w=el('span');
-      if(x.v)w.textContent='วิดีโอ';else if(x.i||x.g){var m=el('img',{src:x.g?x.g[0]:x.s,alt:'',loading:'lazy'});m.onerror=function(){m.remove();w.textContent='ภาพ'};w.appendChild(m)}else w.textContent=x.n||'เนื้อหา';
+      if(x.ti){w.appendChild(el('img',{src:x.im,alt:'',loading:'lazy'}));b.title=x.ti;b.setAttribute('aria-label','คลิป '+x.ti)}else if(x.v||x.m)w.textContent='วิดีโอ';else if(x.i||x.g){var m=el('img',{src:x.g?x.g[0]:x.s,alt:'',loading:'lazy'});m.onerror=function(){m.remove();w.textContent='ภาพ'};w.appendChild(m)}else w.textContent=x.n||'เนื้อหา';
       b.appendChild(w);b.appendChild(document.createTextNode(i+1));b.onclick=function(){go(c,t,i)};s.appendChild(b)});
     s.hidden=!q||q.p.length<2;
   }
@@ -55,6 +55,8 @@
     var q=D[c].t[t],x=q&&q.p[p],s=$('sl');s.textContent='';
     if(!q)s.appendChild(msg(HUB?'ยังไม่มีข้อมูลในหมวดนี้':'ยังไม่มีหัวข้อในคณะทำงานนี้',HUB?'เลือกหมวดอื่นจากด้านบน':'เลือกคณะทำงานอื่นจากด้านบน'));
     else if(!x)s.appendChild(msg('หัวข้อนี้ยังไม่มีเนื้อหา','เลือกหัวข้ออื่นที่มีจำนวนหน้ากำกับ'));
+    else if(x.ti&&!x.m){var nv0=el('div',{'class':'nv'});nv0.appendChild(el('img',{src:x.im,alt:''}));nv0.appendChild(el('p',null,x.w||'คลิปนี้ยังไม่มีไฟล์วิดีโอ'));s.appendChild(nv0)}
+    else if(x.m){var mv=el('video',{controls:'',playsinline:'',preload:'metadata',src:x.m,poster:x.im||'','aria-label':x.ti||q.t});mv.onerror=function(){s.textContent='';s.appendChild(msg('เปิดวิดีโอไม่ได้','ลองเปิดหน้านี้ใหม่อีกครั้ง'))};s.appendChild(mv)}
     else if(x.v)s.appendChild(msg('หน้านี้เป็นวิดีโอ','เว็บตัวอย่างนี้ยังไม่รวมวิดีโอ เพราะไฟล์มีขนาดใหญ่'));
     else if(x.x)s.appendChild(msg('ไม่พบภาพของหน้านี้','ไฟล์ภาพถูกลบไปจากระบบเดิมแล้ว'));
     else if(x.i){var m=el('img',{src:x.i,alt:q.t+' หน้า '+(p+1)});m.onerror=function(){s.textContent='';s.appendChild(msg('เปิดภาพหน้านี้ไม่ได้','ลองเปิดหน้านี้ใหม่อีกครั้ง'))};s.appendChild(m)}
@@ -68,7 +70,7 @@
       if(x.f){var F=el('div',{'class':'fl'});if(x.f.some(function(f){return !f[2]}))g.appendChild(el('p',{'class':'fnote'},'ชุดนี้แสดงเฉพาะรายชื่อไฟล์ ยังไม่ได้แนบตัวไฟล์มาด้วย'));x.f.forEach(function(f){var a=el(f[2]?'a':'span',!f[2]?{'class':'na'}:/^\w+\.html/.test(f[2])?{href:f[2]}:{href:f[2],target:'_blank',rel:'noopener'}),d=el('div');a.appendChild(el('i',null,ext(f)));d.appendChild(el('b',null,f[0]));d.appendChild(el('small',null,f[1]));a.appendChild(d);if(f[2])a.appendChild(ico('right'));F.appendChild(a)});g.appendChild(F)}
       s.appendChild(g);
     }
-    $('tt').textContent=q?q.t:D[c].n;$('td').textContent=q&&q.d?'อัปเดต '+q.d:'';
+    $('tt').textContent=q?q.t:D[c].n;$('td').textContent=x&&x.ti?x.ti+(x.dt?' · อัปเดต '+x.dt:''):q&&q.d?'อัปเดต '+q.d:'';
     var n=q?q.p.length:0,nt=nextTopic();
     bar(n);
     $('pg').value=p;$('pg').disabled=n<2;$('of').textContent='จาก '+n;
@@ -96,8 +98,8 @@
   $('com').onchange=function(){var k=+this.value;go(k,first(k),0)};
   $('pg').onchange=function(){go(c,t,+this.value)};
   $('pv').onclick=function(){step(-1)};$('nx').onclick=function(){step(1)};
-  document.addEventListener('keydown',function(e){if(/^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName)||e.altKey||e.metaKey||e.ctrlKey)return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();step(-1)}});
-  var x0=null;$('sl').addEventListener('touchstart',function(e){x0=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+  document.addEventListener('keydown',function(e){if(/^(SELECT|INPUT|TEXTAREA|VIDEO)$/.test(e.target.tagName)||e.altKey||e.metaKey||e.ctrlKey)return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();step(-1)}});
+  var x0=null;$('sl').addEventListener('touchstart',function(e){x0=e.touches.length===1&&e.target.tagName!=='VIDEO'?e.touches[0].clientX:null},{passive:true});
   $('sl').addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)step(d<0?1:-1);x0=null});
   var S=$('stage'),cx=el('button',{type:'button','class':'ghost cx','aria-label':'ออกจากเต็มจอ'},'ปิด'),was=false;S.querySelector('.ctl').appendChild(cx);
   function full(on){S.classList.toggle('full',on);document.documentElement.classList.toggle('lock',on);
