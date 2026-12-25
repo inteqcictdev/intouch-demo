@@ -10,9 +10,10 @@
   function cover(d){for(var i=0;i<d.t.length;i++)for(var j=0;j<d.t[i].p.length;j++){var x=d.t[i].p[j];if(x.g)return x.g[0];if(x.i)return x.i}return''}
   function h2(h,x){var e=el('h2');e.appendChild(h?lk(h,x):document.createTextNode(x));return e}
   /* ---- หน้ารวมแบบใหม่ของ Resources (browse) และ News (feed) ---- */
-  var HUE={link:'b',file:'r',eform:'v',calendar:'o',photo:'g',article:'b',expertise:'o',kb:'v',support:'g',news:'r',event:'o',product:'g',tip:'v',vdo:'b',ict:'g'};
+  var HUE={link:'b',file:'y',eform:'v',calendar:'r',photo:'g',article:'b',expertise:'o',kb:'v',support:'g',news:'r',event:'o',product:'g',tip:'v',vdo:'b',ict:'g'};
   var NI={news:'photo',event:'people',product:'badge',tip:'bulb',vdo:'play',ict:'head'};
   var MO='ม.ค. ก.พ. มี.ค. เม.ย. พ.ค. มิ.ย. ก.ค. ส.ค. ก.ย. ต.ค. พ.ย. ธ.ค.'.split(' ');
+  function fic(n){var s=ico(n);if(n==='folder')s.classList.add('fo');return s}
   function when(s){var m=(s||'').split(' ');return m.length===3&&MO.indexOf(m[1])>=0?m[2]*10000+MO.indexOf(m[1])*100+ +m[0]:0}
   function has(t,k){return t.p.some(function(x){return x[k]})}
   function kind(d,t){return d.k==='calendar'?'cal':has(t,'v')?'play':has(t,'f')?'folder':has(t,'g')||has(t,'i')?'photo':d.k==='link'?'link':'book'}
@@ -21,7 +22,7 @@
     function open(n,tap){
       var d=D[n],full=d.t.filter(function(t){return t.p.length});B.forEach(function(b,i){b.setAttribute('aria-pressed',i===n)});
       try{sessionStorage.setItem('hub-res',d.k)}catch(e){}
-      V.textContent='';V.className='bw-r h-'+(HUE[d.k]||'r');var h=el('header'),z=el('div');z.appendChild(el('h2',null,d.c));z.appendChild(el('p',null,d.n+' · '+full.length+' หัวข้อ'));h.appendChild(z);h.appendChild(ico(IC[d.k]||'folder'));V.appendChild(h);
+      V.textContent='';V.className='bw-r h-'+(HUE[d.k]||'r');var h=el('header'),z=el('div');z.appendChild(el('h2',null,d.c));z.appendChild(el('p',null,d.n+' · '+full.length+' หัวข้อ'));h.appendChild(z);h.appendChild(fic(IC[d.k]||'folder'));V.appendChild(h);
       var box=el('div','bw-t'),g=null,grp=d.t.some(function(t,i){return !t.l&&d.t[i+1]&&d.t[i+1].l});
       function grid(){g=el('div','bw-g');box.appendChild(g);return g}
       d.t.forEach(function(t,i){
@@ -29,11 +30,11 @@
         if(kids){for(var j=i+1,ok=t.p.length;j<d.t.length&&d.t[j].l;j++)ok+=d.t[j].p.length;if(!ok){g=null;return}box.appendChild(el('h3',null,t.t));grid()}
         else if(!t.l&&grp&&(!g||g.sub)){grid()}
         if(kids)g.sub=true;if(!t.p.length)return;if(!g)grid();
-        var a=lk('#'+d.k+'/'+(i+1)),s=el('i'),w=el('span');s.appendChild(ico(kind(d,t)));a.appendChild(s);w.appendChild(el('b',null,t.t));w.appendChild(el('small',null,t.d?'อัปเดต '+t.d:t.p.length+' หน้า'));a.appendChild(w);a.appendChild(ico('right'));g.appendChild(a)});
+        var a=lk('#'+d.k+'/'+(i+1)),s=el('i'),w=el('span');s.appendChild(fic(kind(d,t)));a.appendChild(s);w.appendChild(el('b',null,t.t));w.appendChild(el('small',null,t.d?'อัปเดต '+t.d:t.p.length+' หน้า'));a.appendChild(w);a.appendChild(ico('right'));g.appendChild(a)});
       if(!grp&&full.length<7){box.className='bw-t few n'+full.length;[].forEach.call(g.children,function(a,i){var im='';full[i].p.some(function(q){im=q.g?q.g[0]:q.s||q.i||'';return im});if(im){var m=el('img');m.src=im;m.alt='';m.onerror=function(){m.remove()};a.firstChild.appendChild(m)}})}
       V.appendChild(box);if(tap&&innerWidth<861){var y=V.getBoundingClientRect().top+scrollY-84;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
     }
-    D.forEach(function(d,n){var b=el('button','h-'+(HUE[d.k]||'r')),i=el('i'),c=d.t.filter(function(t){return t.p.length}).length;b.type='button';i.appendChild(ico(IC[d.k]||'folder'));b.appendChild(i);b.appendChild(el('b',null,d.c));b.appendChild(el('small',null,c+' หัวข้อ'));b.onclick=function(){open(n,true)};L.appendChild(b);B.push(b)});
+    D.forEach(function(d,n){var b=el('button','h-'+(HUE[d.k]||'r')),i=el('i'),c=d.t.filter(function(t){return t.p.length}).length;b.type='button';i.appendChild(fic(IC[d.k]||'folder'));b.appendChild(i);b.appendChild(el('b',null,d.c));b.appendChild(el('small',null,c+' หัวข้อ'));b.onclick=function(){open(n,true)};L.appendChild(b);B.push(b)});
     var s='file',n0=0;try{s=sessionStorage.getItem('hub-res')||s}catch(e){}D.forEach(function(d,i){if(d.k===s)n0=i});open(n0);
   }
   function feed(){
