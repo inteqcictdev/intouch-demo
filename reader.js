@@ -7,6 +7,19 @@
   ['c','d','f'].forEach(function(g){if(!D.some(function(x){return x.g===g}))return;var o=el('optgroup',{label:G[g]});D.forEach(function(x,i){if(x.g===g)o.appendChild(el('option',{value:i},x.c+'  '+x.n))});$('com').appendChild(o)});
   D.forEach(function(x,i){if(!x.g)$('com').appendChild(el('option',{value:i},x.c))});if(D.length<2)$('com').parentNode.hidden=true;
 
+  /* หลอดความคืบหน้า: หมูเดินไปหาไซโล ถึงเมื่อดูครบทุกหน้าของหัวข้อ */
+  var pb=el('div',{'class':'pb',role:'progressbar','aria-label':'ความคืบหน้าของหัวข้อนี้','aria-valuemin':1}),pbk='',pbp=0,pbt;
+  pb.innerHTML='<div class="pb-t"><i></i><svg class="pig" viewBox="-32 -33 64 35" aria-hidden="true"><g><use href="#p-pig"/></g></svg></div><svg class="silo" viewBox="0 0 40 34" aria-hidden="true"><path d="M1 34V15l8-6 8 6v19zM20 34V9l9.500-8L39 9v25z"/><path class="ln" d="M1 20h16M1 27h16M20 15h19M20 22h19M20 29h19"/></svg><span></span>';
+  $('stage').insertBefore(pb,$('sl'));
+  function bar(n){
+    pb.hidden=n<2;if(n<2){pbk='';return}
+    var key=c+'/'+t,same=key===pbk,end=p===n-1;
+    pb.classList.toggle('jump',!same);pb.classList.toggle('back',same&&p<pbp);pb.classList.toggle('end',end);
+    pb.style.setProperty('--k',p/(n-1));pb.setAttribute('aria-valuemax',n);pb.setAttribute('aria-valuenow',p+1);
+    pb.lastChild.textContent=end?'ครบแล้ว':'อีก '+(n-1-p)+' หน้า';pb.setAttribute('aria-valuetext','หน้า '+(p+1)+' จาก '+n);
+    if(same&&p!==pbp){pb.classList.add('walk');clearTimeout(pbt);pbt=setTimeout(function(){pb.classList.remove('walk','back')},700)}
+    pbk=key;pbp=p}
+
   function first(k){for(var i=0;i<D[k].t.length;i++)if(D[k].t[i].p.length)return i;return 0}
   function nextTopic(){for(var i=t+1;i<D[c].t.length;i++)if(D[c].t[i].p.length)return i;return -1}
   function prevTopic(){for(var i=t-1;i>=0;i--)if(D[c].t[i].p.length)return i;return -1}
@@ -46,6 +59,7 @@
     }
     $('tt').textContent=q?q.t:D[c].n;$('td').textContent=q&&q.d?'อัปเดต '+q.d:'';
     var n=q?q.p.length:0,nt=nextTopic();
+    bar(n);
     $('pg').value=p;$('pg').disabled=n<2;$('of').textContent='จาก '+n;
     $('pv').disabled=p===0&&prevTopic()<0;
     $('nx').disabled=p>=n-1&&nt<0;$('nl').textContent=p>=n-1&&nt>=0?'หัวข้อถัดไป':'ถัดไป';
