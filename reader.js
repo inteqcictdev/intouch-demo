@@ -10,13 +10,21 @@
   /* หลอดความคืบหน้า: สัตว์เดินหรือว่ายน้ำไปหาไซโล แต่ละหัวข้อได้คนละตัวตามลำดับใน PETS
      [ชื่อ, สี, ขนาด (ติดลบ = กลับด้าน), จุดกลาง, ท่า, เอียง] ท่า: walk เดิน, hop กระโดด, swim ว่ายน้ำ */
   var PETS=[['pig','#a5132b',-.62,0,'walk',0],['duck','#e79a10',.72,0,'swim',0],['hen','#a5132b',-.78,0,'walk',0],['fish','#23508f',.6,0,'swim',22],['cow','#a5132b',-.55,0,'walk',0],['prawn','#d2491f',-.68,-5,'swim',0],['dog','#a5132b',.47,0,'hop',0],['cat','#a5132b',.52,4,'hop',0]];
+  /* โรงแป้งใช้ของทำแป้ง FOODS ใช้ไส้กรอก ฟาร์มสุกรใช้หมู นอกนั้นเป็นสัตว์สลับกัน (รหัสหมวด -> ชุด) */
+  var PIG=PETS[0],SETS={flour:{a:[['sack','#c98a1b',.68,0,'hop',0],['wheat','#d29a1a',.6,0,'hop',0],['bread','#b06a2c',.66,0,'hop',0]],goal:'mill',l:'#f6dc9c'},
+    foods:{a:[['sausage','#a5132b',.56,0,'hop',0]],goal:'dish'},
+    pig:{a:[PIG]},all:{a:PETS}},
+    THEME={flourmill:'flour',ifm:'flour',foods:'foods',ifd:'foods',breeder:'pig',isw:'pig',laos:'pig',swine:'pig',inteqc:'all',itg:'all'},
+    GOAL={silo:'<path d="M1 34V15l8-6 8 6v19zM20 34V9l9.500-8L39 9v25z"/><path class="ln" d="M1 20h16M1 27h16M20 15h19M20 22h19M20 29h19"/>',
+      mill:'<path d="M12.500 34l3-20a4.500 4.500 0 0 1 9 0l3 20z"/><path class="ln" d="M17.500 34v-5a2.500 2.500 0 0 1 5 0v5"/><g class="bl">'+[45,135,225,315].map(function(r){return'<path transform="rotate('+r+' 20 13)" d="M19.200 13V-1h5.300v9.500h-3.700V13z"/>'}).join('')+'</g><circle class="hb" cx="20" cy="13" r="1.700"/>',
+      dish:'<path d="M4 28a16 16 0 0 1 32 0zM1 30h38v1.500a2.500 2.500 0 0 1-2.500 2.500h-33A2.500 2.500 0 0 1 1 31.500z"/><circle cx="20" cy="9.500" r="2.600"/><path class="ln" d="M9.500 24a11 11 0 0 1 6-7"/>'};
   var pb=el('div',{'class':'pb',role:'progressbar','aria-label':'ความคืบหน้าของหัวข้อนี้','aria-valuemin':1}),pbk='',pbp=0,pbt;
   pb.innerHTML='<div class="pb-t"><i></i><svg class="pig" viewBox="-20 -30 40 30" aria-hidden="true"><g><g><use/></g></g></svg><b></b></div><svg class="silo" viewBox="0 0 40 34" aria-hidden="true"><path d="M1 34V15l8-6 8 6v19zM20 34V9l9.500-8L39 9v25z"/><path class="ln" d="M1 20h16M1 27h16M20 15h19M20 22h19M20 29h19"/></svg><span></span>';
   $('stage').insertBefore(pb,$('sl'));
   function bar(n){
     pb.hidden=n<2;if(n<2){pbk='';return}
     var key=c+'/'+t,same=key===pbk,end=p===n-1;
-    if(!same){var o=c*3,a,j;for(j=0;j<t;j++)if(D[c].t[j].p.length>1)o++;a=PETS[o%PETS.length];var gg=pb.querySelector('.pig g g');gg.setAttribute('transform','scale('+a[2]+' '+Math.abs(a[2])+') translate('+-a[3]+' 0) rotate('+a[5]+' 0 -14)');gg.firstChild.setAttribute('href','#p-'+a[0]);pb.style.setProperty('--pc',a[1]);pb.className='pb '+a[4]+'er'}
+    if(!same){var K=THEME[D[c].k],Q=SETS[K||'all'],o=K?0:c*3,a,j;for(j=0;j<t;j++)if(D[c].t[j].p.length>1)o++;a=Q.a[o%Q.a.length];pb.querySelector('.silo').innerHTML=GOAL[Q.goal||'silo'];pb.style.setProperty('--pl',Q.l||'#e58a7f');pb.style.setProperty('--pe',Q.l?a[1]:'var(--red)');var gg=pb.querySelector('.pig g g');gg.setAttribute('transform','scale('+a[2]+' '+Math.abs(a[2])+') translate('+-a[3]+' 0) rotate('+a[5]+' 0 -14)');gg.firstChild.setAttribute('href','#p-'+a[0]);pb.style.setProperty('--pc',a[1]);pb.className='pb '+a[4]+'er'}
     pb.classList.toggle('jump',!same);pb.classList.toggle('back',same&&p<pbp);pb.classList.toggle('end',end);
     pb.style.setProperty('--k',p/(n-1));pb.setAttribute('aria-valuemax',n);pb.setAttribute('aria-valuenow',p+1);
     pb.lastChild.textContent=end?'ครบแล้ว':'อีก '+(n-1-p)+' หน้า';pb.setAttribute('aria-valuetext','หน้า '+(p+1)+' จาก '+n);
