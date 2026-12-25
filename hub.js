@@ -40,15 +40,16 @@
   function feed(){
     C.className='fd';var T=el('div','fd-t'),O=el('div'),A=[],B=[],cur='',max=0;T.setAttribute('role','group');T.setAttribute('aria-label','เลือกหมวดข่าว');C.appendChild(T);C.appendChild(O);
     D.forEach(function(d){var par='';d.t.forEach(function(t,i){if(!t.l)par=t.t;if(t.p.length)A.push({d:d,t:t,h:'#'+d.k+'/'+(i+1),w:when(t.d),u:t.l&&par!==t.t?par:''})})});
-    A.sort(function(a,b){return b.w-a.w});A.forEach(function(x){x.pic=x.t.p.some(function(q){return q.g||q.s||q.i})});
-    function art(x){var im='';x.t.p.some(function(q){im=q.g?q.g[0]:q.s||q.i||'';return im});if(!im&&/\.svg$/.test(x.d.im||''))im=x.d.im;
+    A.sort(function(a,b){return b.w-a.w});A.forEach(function(x){x.pic=!!x.t.im||x.t.p.some(function(q){return q.g||q.s||q.i})});
+    function art(x){var im=x.t.im||'';if(!im)x.t.p.some(function(q){im=q.g?q.g[0]:q.s||q.i||'';return im});if(!im&&/\.svg$/.test(x.d.im||''))im=x.d.im;
       var v=x.d.k==='vdo'||has(x.t,'v'),p=pic(im,v?'play':NI[x.d.k]||'photo');p.className='im h-'+(HUE[x.d.k]||'r');if(!im)p.className+=' no';if(im&&v){var s=el('em',null,'วิดีโอ');p.appendChild(s)}return p}
     function item(x,c,tag){var a=lk(x.h);a.className=c;a.appendChild(art(x));var b=el('div','bd'),m=el('span','mt');m.appendChild(el('em','h-'+(HUE[x.d.k]||'r'),x.d.c));m.appendChild(document.createTextNode(x.t.d||''));b.appendChild(m);b.appendChild(el(tag,null,x.t.t));if(x.u)b.appendChild(el('small',null,x.u));a.appendChild(b);return a}
     function show(k,more){
       if(!more)max=9;cur=k;B.forEach(function(b){b.setAttribute('aria-pressed',b.value===k)});O.textContent='';
       var L=A.filter(function(x){return !k||x.d.k===k}),r=el('div','fd-h'),n=1,at0=L.findIndex(function(x){return x.pic});if(at0>0)L=[L[at0]].concat(L.slice(0,at0),L.slice(at0+1));
       if(L.length){var f=item(L[0],'fd-1','h2');f.querySelector('.bd').appendChild(el('span','btn','อ่านต่อ'));f.querySelector('.mt').insertBefore(el('strong',null,at0>0?'ข่าวเด่น':'ล่าสุด'),f.querySelector('.mt').firstChild);r.appendChild(f)}
-      if(L.length>1){var s=el('div','fd-s');L.slice(1,5).forEach(function(x){s.appendChild(item(x,'',"h3"))});r.appendChild(s);n=Math.min(L.length,5)}else r.className='fd-h one';
+      if(L.length>1&&L.length<4){L.slice(1).forEach(function(x){var q=item(x,'fd-1','h2');q.querySelector('.bd').appendChild(el('span','btn','อ่านต่อ'));r.appendChild(q)});r.className='fd-h eq n'+L.length;n=L.length}
+      else if(L.length>1){var s=el('div','fd-s');L.slice(1,5).forEach(function(x){s.appendChild(item(x,'',"h3"))});r.appendChild(s);n=Math.min(L.length,5)}else r.className='fd-h one';
       O.appendChild(r);
       if(L.length>n){var g=el('div','fd-g');L.slice(n,n+max).forEach(function(x){g.appendChild(item(x,'','h3'))});O.appendChild(g);
         var rest=L.length-n-max;if(rest>0){var m=el('button','fd-m','ดูเพิ่มอีก '+rest+' เรื่อง');m.type='button';m.onclick=function(){var at=g.children.length;max=999;show(cur,true);var q=O.querySelectorAll('.fd-g a')[at];if(q)q.focus({preventScroll:true})};O.appendChild(m)}}
