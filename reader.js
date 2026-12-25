@@ -7,13 +7,16 @@
   ['c','d','f'].forEach(function(g){if(!D.some(function(x){return x.g===g}))return;var o=el('optgroup',{label:G[g]});D.forEach(function(x,i){if(x.g===g)o.appendChild(el('option',{value:i},x.c+'  '+x.n))});$('com').appendChild(o)});
   D.forEach(function(x,i){if(!x.g)$('com').appendChild(el('option',{value:i},x.c))});if(D.length<2)$('com').parentNode.hidden=true;
 
-  /* หลอดความคืบหน้า: หมูเดินไปหาไซโล ถึงเมื่อดูครบทุกหน้าของหัวข้อ */
+  /* หลอดความคืบหน้า: สัตว์เดินหรือว่ายน้ำไปหาไซโล แต่ละหัวข้อได้คนละตัวตามลำดับใน PETS
+     [ชื่อ, สี, ขนาด (ติดลบ = กลับด้าน), จุดกลาง, ท่า, เอียง] ท่า: walk เดิน, hop กระโดด, swim ว่ายน้ำ */
+  var PETS=[['pig','#a5132b',-.62,0,'walk',0],['duck','#e79a10',.72,0,'swim',0],['hen','#a5132b',-.78,0,'walk',0],['fish','#23508f',.6,0,'swim',22],['cow','#a5132b',-.55,0,'walk',0],['prawn','#d2491f',-.68,-5,'swim',0],['dog','#a5132b',.47,0,'hop',0],['cat','#a5132b',.52,4,'hop',0]];
   var pb=el('div',{'class':'pb',role:'progressbar','aria-label':'ความคืบหน้าของหัวข้อนี้','aria-valuemin':1}),pbk='',pbp=0,pbt;
-  pb.innerHTML='<div class="pb-t"><i></i><svg class="pig" viewBox="-32 -33 64 35" aria-hidden="true"><g><use href="#p-pig"/></g></svg></div><svg class="silo" viewBox="0 0 40 34" aria-hidden="true"><path d="M1 34V15l8-6 8 6v19zM20 34V9l9.500-8L39 9v25z"/><path class="ln" d="M1 20h16M1 27h16M20 15h19M20 22h19M20 29h19"/></svg><span></span>';
+  pb.innerHTML='<div class="pb-t"><i></i><svg class="pig" viewBox="-20 -30 40 30" aria-hidden="true"><g><g><use/></g></g></svg><b></b></div><svg class="silo" viewBox="0 0 40 34" aria-hidden="true"><path d="M1 34V15l8-6 8 6v19zM20 34V9l9.500-8L39 9v25z"/><path class="ln" d="M1 20h16M1 27h16M20 15h19M20 22h19M20 29h19"/></svg><span></span>';
   $('stage').insertBefore(pb,$('sl'));
   function bar(n){
     pb.hidden=n<2;if(n<2){pbk='';return}
     var key=c+'/'+t,same=key===pbk,end=p===n-1;
+    if(!same){var o=c*3,a,j;for(j=0;j<t;j++)if(D[c].t[j].p.length>1)o++;a=PETS[o%PETS.length];var gg=pb.querySelector('.pig g g');gg.setAttribute('transform','scale('+a[2]+' '+Math.abs(a[2])+') translate('+-a[3]+' 0) rotate('+a[5]+' 0 -14)');gg.firstChild.setAttribute('href','#p-'+a[0]);pb.style.setProperty('--pc',a[1]);pb.className='pb '+a[4]+'er'}
     pb.classList.toggle('jump',!same);pb.classList.toggle('back',same&&p<pbp);pb.classList.toggle('end',end);
     pb.style.setProperty('--k',p/(n-1));pb.setAttribute('aria-valuemax',n);pb.setAttribute('aria-valuenow',p+1);
     pb.lastChild.textContent=end?'ครบแล้ว':'อีก '+(n-1-p)+' หน้า';pb.setAttribute('aria-valuetext','หน้า '+(p+1)+' จาก '+n);
